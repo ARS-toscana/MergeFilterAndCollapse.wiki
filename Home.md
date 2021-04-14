@@ -28,3 +28,10 @@ A dataset containing one observation per unit of observation is to be merged wit
 - **strata** (list of str) strata a vector of column name(s) of -datasetS- or/and -datasetL-  and/or -additionalvar- across which the dataset is collapsed. 
 - **summarystat** (a list of lists) a list of lists each one containing three elements: first a summary statistic to be computed (values allowed are:  mean, min, max, sd, mode, first, second, secondlast, last, exist, sum, count), on which variable to computed it and optionally, as third element with the new name to give to the new variable.
 
+## Action
+The  function MergeFilterAndCollapse operates several steps:
+1. Merge -listdatasetL- with -datasetS- per -key- while filtering with -condition-. The merge may be one-to-many (default) or many-to-many (if -typemerge- is set to 2). As an option, -datasetS- may be missing, in this case only -listdatasetL- is filtered.
+2. If the parameter -additionalvar- is specified, additional variables can be computed on the merged dataset and then used in the next step to compute summary statistics. This intermediate dataset may be saved for later processing
+3. The merged dataset is collapsed across strata of -strata- and rows summary statistics specified in the parameter -summarystat- are computed. The possible value are: minimum (write "min"), maximum ("max"), mean ("mean"), standard deviation ("sd"), mode ("mode"), first element("first"), second element ("second"), second last element ("secondlast"),an element exist ("exist"),sum ("sum"), count ("count").
+
+
