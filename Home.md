@@ -37,3 +37,44 @@ The  function MergeFilterAndCollapse operates several steps:
 ## Structure of output
 The function returns a data.table() dataset with one row for each level of the strata variable(s) and as columns: the strata variable(s), a column for each specified summary statistic. Morevoer, if –saveintermediatedataset- is TRUE, an intermediate dataset is saved: it’s the dataset obtained after -listdatasetL- is merged with -datasetS- and filtered with -condition- will be saved. If -additionalvar-is specified, the intermediate dataset will also contain the new variables.
 
+## Example
+
+You have three persons in your cohort, all entering on the 1st January 2021,, stored in the dataset -cohort-
+
+```
+person_id,study_entry_date
+P00000001,20210101
+P00000002,20210101
+P00000003,20210101
+```
+and you have two conditions of interest, diabetes and hypertension, of whom you have longitudinal diagnosis stored in the dataset longitudinal_dataset
+
+```
+person_id,date,conceptset,n
+P00000001,20200203,diabetes,1
+P00000001,20200913,diabetes,1
+P00000001,20200221,hypertension,1
+P00000002,20191015,hypertension,1
+P00000002,20201015,hypertension,1
+```
+You run the command as follows
+
+```
+    output <- MergeFilterAndCollapse(listdatasetL =  list(longitudinal_dataset),
+                                     datasetS = cohort,                                                         
+                                     condition= "date >= study_entry_date - 365 & date < study_entry_date",
+                                     key = "person_id",
+                                     saveintermediatedataset = T,
+                                     nameintermediatedataset = "merged_dataset",
+                                     strata=c("person_id","conceptset"),
+                                     summarystat = list(
+                                                        list(c("max"),"n","has_at_least_one_record"),
+                                                        list(c("sum"),"n","number_of_records")
+                                                       )
+                                     )
+```
+and the dataset -output- is as follows
+
+```
+
+```
