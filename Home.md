@@ -57,24 +57,26 @@ P00000001,20200221,hypertension,1
 P00000002,20191015,hypertension,1
 P00000002,20201015,hypertension,1
 ```
-You run the command as follows
+The purpose is to check whether there is at least a diagnosis 365 days before the start of the study, and to count the number of such diagnoses. The command is as follows
 
 ```
     output <- MergeFilterAndCollapse(listdatasetL =  list(longitudinal_dataset),
                                      datasetS = cohort,                                                         
                                      condition= "date >= study_entry_date - 365 & date < study_entry_date",
                                      key = "person_id",
-                                     saveintermediatedataset = T,
-                                     nameintermediatedataset = "merged_dataset",
+                                     saveintermediatedataset = F,
                                      strata=c("person_id","conceptset"),
                                      summarystat = list(
-                                                        list(c("max"),"n","has_at_least_one_record"),
-                                                        list(c("sum"),"n","number_of_records")
+                                                        list(c("max"),"n","at_least_one"),
+                                                        list(c("sum"),"n","number_of_diagnosis")
                                                        )
                                      )
 ```
 and the dataset -output- is as follows
 
 ```
-
+person_id,conceptset,at_least_one,number_of_diagnoses
+P00000001,diabetes,1,2
+P00000001,hypertension,1,1
+P00000002,hypertension,1,1
 ```
