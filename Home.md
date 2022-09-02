@@ -39,7 +39,7 @@ The function returns a data.table() dataset with one row for each level of the s
 
 ## Example
 
-You have three persons in your cohort, all entering on the 1st January 2021,, stored in the dataset -cohort-
+The code of this example is [here](https://github.com/ARS-toscana/MergeFilterAndCollapse/tree/main/examples/example_01). There are three persons in the cohort, all entering the study on the 1st January 2021, stored in the dataset -cohort-
 
 ```
 person_id,study_entry_date
