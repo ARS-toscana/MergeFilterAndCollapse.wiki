@@ -47,7 +47,7 @@ P00000001,20210101
 P00000002,20210101
 P00000003,20210101
 ```
-and you have two conditions of interest, diabetes and hypertension, of whom you have longitudinal diagnosis stored in the dataset longitudinal_dataset
+and there are two conditions of interest, diabetes and hypertension. The input is a set of longitudinal diagnosis, stored in the dataset -longitudinal_dataset- as follows
 
 ```
 person_id,date,conceptset,n
@@ -57,6 +57,8 @@ P00000001,20200221,hypertension,1
 P00000002,20191015,hypertension,1
 P00000002,20201015,hypertension,1
 ```
+The person P00000001 has both diabetes and hypertension, P00000002 has two diagnoses of hypertension but one of them is older than 365 days when the study starts so must be discarded, P00000003 has no record of diagnoses.
+
 The purpose is to check whether there is at least a diagnosis 365 days before the start of the study, and to count the number of such diagnoses. The command is as follows
 
 ```
